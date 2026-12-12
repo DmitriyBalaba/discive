@@ -23,15 +23,15 @@
   <meta name="twitter:image" content="https://discive.com/assets/og-image.jpg">
 
   <!-- ?v= busts the browsers' favicon cache: bump it whenever the icons change -->
-  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2">
-  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=2">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=3">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 
   <link rel="preload" as="image" href="/assets/hero.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400&family=JetBrains+Mono:wght@400;500&family=Michroma&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400&family=Montserrat:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <script>document.documentElement.classList.add('js');</script>
 
@@ -63,8 +63,8 @@
       --hero-ratio: 1.7769;               /* hero.webp is 1672 x 941 */
 
       --f-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
-      --f-display: 'Michroma', 'Montserrat', sans-serif;
-      --f-wordmark: 'Archivo', 'Montserrat', sans-serif;
+      /* one display face (Archivo Expanded) for the wordmark, h2, numbers and stats */
+      --f-display: 'Archivo', 'Montserrat', sans-serif;
       --f-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
     }
 
@@ -194,10 +194,14 @@
       animation: ping 2.4s var(--ease) infinite;
     }
 
+    h2, .wordmark, .num, .stat-value {
+      font-family: var(--f-display);
+      font-stretch: 125%;
+      font-weight: 400;
+    }
+
     h2 {
       margin: 0;
-      font-family: var(--f-display);
-      font-weight: 400;
       font-size: clamp(28px, 3.2vw, 40px);
       line-height: 1.25;
     }
@@ -299,19 +303,19 @@
       flex: none;
       width: 52px;
       height: 52px;
-      border-radius: 50%;
-      overflow: hidden;
-      box-shadow: 0 0 22px rgba(182, 242, 43, .2);
-      transition: box-shadow .4s var(--ease), transform .4s var(--ease);
+      transition: transform .4s var(--ease);
     }
     .logo img {
       width: 100%;
       height: 100%;
+      object-fit: contain; /* round badge with transparent corners: no crop needed */
+      filter: drop-shadow(0 0 8px rgba(182, 242, 43, .18));
+      transition: filter .4s var(--ease);
     }
-    .brand:hover .logo { box-shadow: 0 0 32px rgba(182, 242, 43, .42); transform: scale(1.04); }
+    .brand:hover .logo { transform: scale(1.04); }
+    .brand:hover .logo img { filter: drop-shadow(0 0 12px rgba(182, 242, 43, .4)); }
 
     .wordmark {
-      font-family: var(--f-display);
       font-size: 16px;
       letter-spacing: .28em;
     }
@@ -393,7 +397,7 @@
 
     .hero h1 {
       margin: 0;
-      font-family: var(--f-wordmark);
+      font-family: var(--f-display);
       font-stretch: 125%;
       font-weight: 400;
       font-size: clamp(48px, 7vw, 92px);
@@ -509,7 +513,6 @@
       padding: 36px 32px 8px 0;
     }
     .rule-item .num {
-      font-family: var(--f-display);
       font-size: 32px;
       line-height: 1.3;
       color: var(--lime);
@@ -540,7 +543,6 @@
       color: var(--faint);
     }
     .stat-value {
-      font-family: var(--f-display);
       font-size: 28px;
       line-height: 1.3;
     }
@@ -674,7 +676,8 @@
       gap: 16px;
     }
     .footer-brand { display: flex; align-items: center; gap: 12px; }
-    .footer-brand .logo { width: 40px; height: 40px; box-shadow: none; }
+    .footer-brand .logo { width: 40px; height: 40px; }
+    .footer-brand .logo img { filter: none; }
     .footer-brand .wordmark { font-size: 14px; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
     .footer-links a { color: var(--muted); }
@@ -810,7 +813,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand in d1" href="#top" aria-label="DISCIVE — back to top">
-        <span class="logo"><img src="/assets/logo.webp?v=2" width="256" height="256" alt="DISCIVE logo"></span>
+        <span class="logo"><img src="/assets/logo.webp?v=3" width="256" height="256" alt="DISCIVE logo"></span>
         <span class="wordmark" aria-hidden="true">DISCIVE</span>
       </a>
       <nav class="nav in d2" aria-label="Main">
@@ -842,7 +845,7 @@
               <p class="sub">No hype. Just results.</p>
             </div>
           </div>
-          <p class="hero-text in d4">One trader puts his name to every position. Behind him, a team you will never meet does the research, the numbers and the risk work.</p>
+          <p class="hero-text in d4">One trader puts his name to every position. Behind him stands everything you do not see: the thinking, the stability and a risk discipline that never takes a day off.</p>
           <form class="signup in d5" data-waitlist novalidate>
             <label for="hero-email" class="sr-only">Email address</label>
             <input id="hero-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email" required aria-describedby="hero-email-msg">
@@ -858,12 +861,12 @@
       <div class="wrap split">
         <div class="stack reveal">
           <p class="eyebrow">01 — The idea</p>
-          <h2 id="approach-title">One face.<br>The whole machine behind it.</h2>
+          <h2 id="approach-title">One face.<br>Everything behind it.</h2>
         </div>
         <div class="prose reveal">
-          <p>Most trading brands are a personality selling a feeling. DISCIVE works the other way round: the person in front is accountable, and the work is done by people who never need to be seen.</p>
+          <p>Most trading brands sell a personality and a feeling. DISCIVE is about what stands behind the person: the mind, the composure and the control that decide a trade long before it is placed.</p>
           <p>No celebrity analysts, no lifestyle shots, no screenshots of a single good day. Just a process that runs the same way on a quiet Tuesday as it does on a wild one.</p>
-          <p class="strong">You see one. You get all of them.</p>
+          <p class="strong">You see one man. You get everything behind him.</p>
         </div>
       </div>
     </section>
@@ -874,46 +877,46 @@
         <div class="section-head reveal">
           <div class="stack">
             <p class="eyebrow">02 — The unseen</p>
-            <h2 id="team-title">No names. No faces.<br>Only their work.</h2>
+            <h2 id="team-title">What you don’t see<br>is what makes the results.</h2>
           </div>
-          <p>Every desk below is staffed. You will never learn by whom, and that is the point.</p>
+          <p>Not people behind a curtain. The strengths behind one trader: invisible on a chart, visible in every result.</p>
         </div>
 
         <div class="cards reveal-group">
           <article class="card reveal">
             <div class="card-top">
-              <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6E8FB0" stroke-width="1.5"><circle cx="20" cy="13" r="7"/><path d="M6 37c1.5-8 7-12 14-12s12.5 4 14 12"/></svg>
-              <span class="code">R—01</span>
+              <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6E8FB0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6a10 10 0 0 0-6 18v5h12v-5A10 10 0 0 0 20 6zM16 34h8"/></svg>
+              <span class="code">I</span>
             </div>
-            <h3>Research</h3>
-            <p>Macro, flows and fundamentals. Builds the case for every idea before it reaches the screen.</p>
+            <h3>Intellect</h3>
+            <p>Reads the market, builds the case and knows why a trade exists before it is opened.</p>
           </article>
 
           <article class="card reveal">
             <div class="card-top">
-              <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6E8FB0" stroke-width="1.5"><circle cx="20" cy="13" r="7"/><path d="M6 37c1.5-8 7-12 14-12s12.5 4 14 12"/></svg>
-              <span class="code">Q—02</span>
+              <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6E8FB0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32h28M10 24h20M14 16h12M18 8h4"/></svg>
+              <span class="code">II</span>
             </div>
-            <h3>Quant &amp; data</h3>
-            <p>Tests each setup against history and kills the ones that only look good on a chart.</p>
+            <h3>Stability</h3>
+            <p>The same process on a quiet day and on a wild one. No revenge trades, no euphoria.</p>
           </article>
 
           <article class="card reveal">
             <div class="card-top">
-              <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6E8FB0" stroke-width="1.5"><circle cx="20" cy="13" r="7"/><path d="M6 37c1.5-8 7-12 14-12s12.5 4 14 12"/></svg>
-              <span class="code">K—03</span>
+              <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6E8FB0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 32l9-10 6 4 11-16M26 10h7v7"/></svg>
+              <span class="code">III</span>
             </div>
-            <h3>Risk</h3>
-            <p>Sets size, stops and exposure limits. Has the final word on whether a trade goes on.</p>
+            <h3>Strength</h3>
+            <p>Holds a position when the plan says hold, and closes it without hesitation when it says close.</p>
           </article>
 
           <article class="card reveal">
             <div class="card-top">
-              <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6E8FB0" stroke-width="1.5"><circle cx="20" cy="13" r="7"/><path d="M6 37c1.5-8 7-12 14-12s12.5 4 14 12"/></svg>
-              <span class="code">E—04</span>
+              <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6E8FB0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5l13 5v10c0 8-6 13-13 16C13 33 7 28 7 20V10z"/></svg>
+              <span class="code">IV</span>
             </div>
-            <h3>Execution</h3>
-            <p>Gets in and out at the planned levels, and logs every fill for the public record.</p>
+            <h3>Risk control</h3>
+            <p>Size, stops and exposure are set in advance. When the risk budget is spent, trading stops.</p>
           </article>
         </div>
       </div>
@@ -998,8 +1001,8 @@
             <p>The man in front. His identity is revealed at launch, and he answers for every position.</p>
           </details>
           <details>
-            <summary>Who is the team?<span class="plus" aria-hidden="true"></span></summary>
-            <p>Specialists in research, data, risk and execution. They stay unseen by choice, so the focus stays on the work.</p>
+            <summary>Who are the “many unseen”?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Not a hidden team. It is everything behind one trader that a chart does not show: intellect, stability, strength and strict risk control.</p>
           </details>
           <details>
             <summary>What will I get access to?<span class="plus" aria-hidden="true"></span></summary>
@@ -1042,7 +1045,7 @@
     <div class="wrap">
       <div class="footer-top">
         <span class="footer-brand">
-          <span class="logo"><img src="/assets/logo.webp?v=2" width="256" height="256" alt="" aria-hidden="true" loading="lazy"></span>
+          <span class="logo"><img src="/assets/logo.webp?v=3" width="256" height="256" alt="" aria-hidden="true" loading="lazy"></span>
           <span class="wordmark">DISCIVE</span>
         </span>
         <!-- TODO: real legal page URLs -->
