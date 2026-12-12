@@ -42,6 +42,9 @@
       --pad-x: clamp(20px, 4.3vw, 80px);
       --pad-y: clamp(20px, 3.4vw, 64px);
       --ease: cubic-bezier(.2, .7, .2, 1);
+      /* dark headroom above the picture so the figure's head is never cropped */
+      --sky: clamp(16px, 6vh, 80px);
+      --hero-ratio: 1.7769; /* hero.webp is 1672 x 941 */
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -70,10 +73,16 @@
     /* ---------- background ---------- */
     .bg {
       position: absolute;
-      inset: -2%;
+      top: var(--sky);
+      right: 0;
+      bottom: 0;
+      left: 0;
       z-index: -3;
-      background: var(--ink) url('/assets/hero.webp') 72% 50% / cover no-repeat;
-      transform-origin: 72% 45%;
+      /* anchored to the top: if anything has to be cropped, it's the water, not the head */
+      background: url('/assets/hero.webp') 72% 0 / cover no-repeat;
+      transform-origin: 72% 0;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 calc(var(--sky) * 1.6));
+              mask-image: linear-gradient(180deg, transparent 0, #000 calc(var(--sky) * 1.6));
       animation: drift 38s ease-in-out infinite alternate, reveal 2.4s var(--ease) both;
     }
 
@@ -271,7 +280,7 @@
 
     @keyframes drift {
       from { transform: scale(1); }
-      to   { transform: scale(1.06) translate3d(-.6%, -.4%, 0); }
+      to   { transform: scale(1.035); }
     }
 
     @keyframes mist {
@@ -284,8 +293,29 @@
       70%, 100% { transform: scale(3.2); opacity: 0; }
     }
 
+    /* ---------- wide screens ---------- */
+    /* wider than the picture: fit it by height (no vertical crop) on the right
+       and let its dark left edge dissolve into the page background */
+    @media (min-aspect-ratio: 16/9) {
+      .bg {
+        left: auto;
+        width: calc((100svh - var(--sky)) * var(--hero-ratio));
+        background-position: 0 0;
+        -webkit-mask-image:
+          linear-gradient(180deg, transparent 0, #000 calc(var(--sky) * 1.6)),
+          linear-gradient(90deg, transparent 0, #000 22%);
+        -webkit-mask-composite: source-in;
+                mask-image:
+          linear-gradient(180deg, transparent 0, #000 calc(var(--sky) * 1.6)),
+          linear-gradient(90deg, transparent 0, #000 22%);
+                mask-composite: intersect;
+      }
+    }
+
     /* ---------- tablet / portrait ---------- */
     @media (max-aspect-ratio: 4/3) {
+      :root { --sky: 0px; }
+      .bg { -webkit-mask-image: none; mask-image: none; }
       .shade {
         background:
           linear-gradient(180deg, rgba(3, 7, 12, .55) 0%, rgba(3, 7, 12, 0) 22%, rgba(3, 7, 12, 0) 45%, rgba(3, 7, 12, .7) 72%, rgba(3, 7, 12, .9) 100%),
