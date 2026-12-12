@@ -22,10 +22,11 @@
   <meta name="twitter:description" content="No hype. Just results. Coming soon.">
   <meta name="twitter:image" content="https://discive.com/assets/og-image.jpg">
 
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <!-- ?v= busts the browsers' favicon cache: bump it whenever the icons change -->
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=2">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 
   <link rel="preload" as="image" href="/assets/hero.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -809,7 +810,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand in d1" href="#top" aria-label="DISCIVE — back to top">
-        <span class="logo"><img src="/assets/logo.webp" width="256" height="256" alt="DISCIVE logo"></span>
+        <span class="logo"><img src="/assets/logo.webp?v=2" width="256" height="256" alt="DISCIVE logo"></span>
         <span class="wordmark" aria-hidden="true">DISCIVE</span>
       </a>
       <nav class="nav in d2" aria-label="Main">
@@ -1041,7 +1042,7 @@
     <div class="wrap">
       <div class="footer-top">
         <span class="footer-brand">
-          <span class="logo"><img src="/assets/logo.webp" width="256" height="256" alt="" aria-hidden="true" loading="lazy"></span>
+          <span class="logo"><img src="/assets/logo.webp?v=2" width="256" height="256" alt="" aria-hidden="true" loading="lazy"></span>
           <span class="wordmark">DISCIVE</span>
         </span>
         <!-- TODO: real legal page URLs -->
